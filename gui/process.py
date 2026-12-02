@@ -123,17 +123,11 @@ class GuiStitchProcess:
                     iteration=dir_iteration, count=input_dirs_count
                 ),
             )
-            img_iteration = 1
             img_count = len(imgs)
-            for img in imgs:
-                img_file_name = img_handler.save(
-                    dir,
-                    img,
-                    img_iteration,
-                    img_format=settings.load("output_type"),
-                    quality=settings.load("lossy_quality"),
-                )
-                img_iteration += 1
+            for img_file_name in img_handler.save_batch(
+                dir, imgs, img_format=settings.load("output_type"),
+                quality=settings.load("lossy_quality"),
+            ):
                 percentage += step_percentages.get("save") / (
                     float(input_dirs_count) * float(img_count)
                 )

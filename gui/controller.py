@@ -11,6 +11,7 @@ from core.utils.constants import OUTPUT_SUFFIX
 from gui.process import GuiStitchProcess
 from gui.appearance import Appearance
 from gui.queue_dialog import QueueDialog, LABELS
+from gui.folder_picker import browse_folder
 from core.utils.errors import WebPSizeError
 
 SCRIPT_DIRECTORY = os.path.dirname(os.path.abspath(__file__))
@@ -182,14 +183,8 @@ def browse_location():
     start_directory = settings.load("last_browse_location")
     if not start_directory or not os.path.exists(start_directory):
         start_directory = os.path.expanduser("~")
-    dialog = QFileDialog(
-        MainWindow,
-        appearance.tr(37),
-        directory=start_directory,
-        FileMode=QFileDialog.FileMode.Directory,
-    )
-    if dialog.exec_() == QDialog.Accepted:
-        input_path = dialog.selectedFiles()[0] or ""
+    input_path = browse_folder(MainWindow, appearance.tr(37), start_directory)
+    if input_path:
         MainWindow.inputField.setText(input_path)
         MainWindow.outputField.setText(input_path + OUTPUT_SUFFIX)
 

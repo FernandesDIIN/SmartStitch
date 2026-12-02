@@ -72,16 +72,10 @@ class ConsoleStitchProcess:
                     iteration=dir_iteration, count=input_dirs_count
                 )
             )
-            img_iteration = 1
-            for img in imgs:
-                img_file_name = img_handler.save(
-                    dir,
-                    img,
-                    img_iteration,
-                    img_format=kwargs.get("output_type"),
-                    quality=kwargs.get('lossy_quality'),
-                )
-                img_iteration += 1
+            for img_file_name in img_handler.save_batch(
+                dir, imgs, img_format=kwargs.get("output_type"),
+                quality=kwargs.get('lossy_quality'),
+            ):
                 print(
                     '[{iteration}/{count}] {file} has been successfully saved'.format(
                         iteration=dir_iteration,
