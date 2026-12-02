@@ -5,7 +5,9 @@ if errorlevel 1 goto error
 call .venv\Scripts\activate.bat
 python -m pip install --upgrade pip
 if errorlevel 1 goto error
-python -m pip install numpy pillow natsort "pyside6==6.5.3" pyqtdarktheme "psd-tools>=1.10.13" "pyinstaller==5.13.2"
+python -m pip install numpy "pillow>=11.3,<13" natsort "pyside6==6.5.3" pyqtdarktheme "psd-tools>=1.10.13" "pyinstaller>=6.16,<7"
+if errorlevel 1 goto error
+python -m unittest discover -s tests -v
 if errorlevel 1 goto error
 python -m PyInstaller --clean --noconfirm Build.spec
 if errorlevel 1 goto error

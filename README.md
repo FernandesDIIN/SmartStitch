@@ -27,3 +27,11 @@ Install Python 3.10 with the Python launcher, then run `compilar-windows.bat`. T
 ## Credits and license
 
 Based on [SmartStitch](https://github.com/MechTechnology/SmartStitch), created by MechTechnology. Distributed under the original [MIT license](LICENSE).
+
+## Image input and faster WebP
+
+The folder picker uses the native system dialog and remembers the last location across the main input and queue. The queue supports filtering subfolders by name, checking the visible results and reordering chapters by dragging. Previous stitched/processed output folders are excluded from recursive input discovery, as is a custom output folder inside the input tree.
+
+Input formats now include AVIF, GIF, APNG, TIF/TIFF, JPEG 2000, QOI, DDS, ICO, PCX, PNM, SGI and the existing PNG/JPEG/WebP/BMP/TGA/PSD/PSB formats. Animated and multipage images use the first frame only. AVIF requires Pillow 11.3+ with its native decoder (included in standard Windows x64 wheels). HEIC and SVG are not supported by this change.
+
+WebP encoding uses up to six workers with an estimated encoder-memory bound and a faster compression method (2). The selected quality, resolution, cut positions and numbering remain unchanged; encoded sizes and exact pixels can differ because of the encoder effort setting. Other output formats remain sequential. Build from source again to update a previously packaged executable.

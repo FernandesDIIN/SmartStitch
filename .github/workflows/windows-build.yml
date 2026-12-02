@@ -15,7 +15,9 @@ jobs:
         with:
           python-version: '3.10'
       - name: Install dependencies
-        run: python -m pip install numpy pillow natsort "pyside6==6.5.3" pyqtdarktheme "psd-tools>=1.10.13" "pyinstaller==5.13.2"
+        run: python -m pip install numpy "pillow>=11.3,<13" natsort "pyside6==6.5.3" pyqtdarktheme "psd-tools>=1.10.13" "pyinstaller>=6.16,<7"
+      - name: Test image formats and batch conversion
+        run: python -m unittest discover -s tests -v
       - name: Build SmartStitch
         run: python -m PyInstaller --clean --noconfirm Build.spec
       - name: Create portable ZIP

@@ -1,31 +1,21 @@
 # -*- mode: python ; coding: utf-8 -*-
-
-
-block_cipher = None
-
-additional_files = [('assets/SmartStitchLogo.ico', 'assets/SmartStitchLogo.ico', 'DATA'), ('gui/layout.ui', 'gui/layout.ui', 'DATA')]
+from PyInstaller.utils.hooks import collect_submodules
 
 a = Analysis(
     ['SmartStitchGUI.py'],
     pathex=[],
     binaries=[],
-    datas=[],
-    hiddenimports=[],
+    datas=[('gui/layout.ui', 'gui'), ('assets/SmartStitchLogo.ico', 'assets')],
+    hiddenimports=['PIL.AvifImagePlugin', 'PIL._avif'] + collect_submodules('PIL', filter=lambda name: name.endswith('ImagePlugin')),
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
     excludes=[],
-    win_no_prefer_redirects=False,
-    win_private_assemblies=False,
-    cipher=block_cipher,
     noarchive=False,
 )
-pyz = PYZ(a.pure, a.zipped_data, cipher=block_cipher)
-
+pyz = PYZ(a.pure)
 exe = EXE(
-    pyz,
-    a.scripts,
-    [],
+    pyz, a.scripts, [],
     exclude_binaries=True,
     name='SmartStitch',
     debug=False,
@@ -34,19 +24,6 @@ exe = EXE(
     upx=True,
     console=False,
     disable_windowed_traceback=False,
-    argv_emulation=False,
-    target_arch=None,
-    codesign_identity=None,
-    entitlements_file=None,
     icon='assets/SmartStitchLogo.ico',
 )
-coll = COLLECT(
-    exe,
-    a.binaries + additional_files,
-    a.zipfiles,
-    a.datas,
-    strip=False,
-    upx=True,
-    upx_exclude=[],
-    name='SmartStitch',
-)
+coll = COLLECT(exe, a.binaries, a.datas, strip=False, upx=True, name='SmartStitch')
